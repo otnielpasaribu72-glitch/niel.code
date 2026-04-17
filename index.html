@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Niel Web Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <h2 class="logo">NIEL.com</h2>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#jasa">Jasa</a>
+    <a href="#harga">Harga</a>
+    <a href="#profil">Profil</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<header id="home">
+  <h1><span>Website </span>Siap Pakai</h1>
+  <p>Desain Modern & Cepat </p>
+  <a href="#kontak" class="cta">Mulai Sekarang</a>
+  <p id="typing"></p>
+</header>
+
+<section class="card" id="jasa">
+  <section class="card" id="harga">
+  <h2>Paket Harga</h2>
+  <h2>Layanan</h2>
+  <<div class="grid">
+  <div class="box">💻 Website</div>
+  <div class="box">🌐 Undangan Digital</div>
+  <div class="box">📱 Responsive</div>
+  <div class="box">🎨 Desain Custom</div>
+  <div class="box">⚡ Website Super Cepat</div>
+  <div class="box">🔍 SEO Dasar</div>
+  <div class="box">🔒 Keamanan Website</div>
+  <div class="box">🛠 Maintenance</div>
+  <div class="box">📦 Landing Page</div>
+</div>
+</section>
+
+<section class="card" id="harga">
+  <h2>Paket Harga</h2>
+  <div class="pricing">
+
+    <div class="price-box">
+      <h3>Basic</h3>
+      <p>Rp50K</p>
+    </div>
+
+    <div class="price-box best">
+      <h3>🔥 Best</h3>
+      <p>Rp100K</p>
+    </div>
+
+    <div class="price-box">
+      <h3>Premium</h3>
+      <p>Rp150K</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="card" id="profil">
+  <h2>Profil</h2>
+  <img src="foto-saya.jpg" class="profile-img">
+  <h3>Otniel Rendy</h3>
+  <p>Pelajar & Web Developer🚀</p>
+  <p>Saya seorang pelajar yang fokus dalam pembuatan website modern dengan pembelajaran yang dalam</p>
+<p>Siap membantu kamu memiliki website sendiri dengan tampilan profesional </p>
+</section>
+
+<section class="card" id="kontak">
+  <h2>Kontak</h2>
+  <a href="https://wa.me/6283131405473" class="cta">Chat WhatsApp</a>
+</section>
+
+
+<footer>
+  <p>Made with 💻 by <b>niel.com.id</b></p>
+</footer>
+
+<script>
+const items = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+  items.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+<script>
+const text = "Website murah, cepat, dan profesional 🚀";
+let i = 0;
+
+function typing() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 50);
+  }
+}
+
+typing();
+</script>
+<script>
+let count = 0;
+const target = 50;
+
+const interval = setInterval(() => {
+  count++;
+  document.getElementById("counter").innerText = count;
+  if (count >= target) clearInterval(interval);
+}, 30);
+</script>
+<script>
+window.addEventListener("scroll", function() {
+  const nav = document.querySelector("nav");
+  nav.classList.toggle("active", window.scrollY > 50);
+});
+</script>
+<button id="topBtn">⬆</button>
+<script>
+const btn = document.getElementById("topBtn");
+
+window.onscroll = function() {
+  btn.style.display = window.scrollY > 200 ? "block" : "none";
+};
+
+btn.onclick = function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+</script>
+<div id="notifBox">🎉 Seseorang baru saja memesan website!</div>
+<p id="changeText"></p>
+<script>
+const texts = [
+  "Website untuk bisnis 🚀",
+  "Harga ramah pelajar 💸",
+  "Desain modern 🔥"
+];
+
+let index = 0;
+
+setInterval(() => {
+  document.getElementById("changeText").innerText = texts[index];
+  index = (index + 1) % texts.length;
+}, 2000);
+</script>
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value;
+  const pesan = document.getElementById("pesan").value;
+
+  const nomor = "6283131405473";
+
+  const text = `Halo, saya ${nama}%0A%0ASaran/Kritik:%0A${pesan}`;
+
+  const url = `https://wa.me/${nomor}?text=${text}`;
+
+  window.open(url, "_blank");
+});
+</script>
+<script>
+function showNotif() {
+  const notif = document.getElementById("notifBox");
+  notif.classList.add("show");
+
+  setTimeout(() => {
+    notif.classList.remove("show");
+  }, 4000);
+}
+
+// muncul pertama setelah 5 detik
+setTimeout(showNotif, 5000);
+
+// ulang tiap 15 detik
+setInterval(showNotif, 30000);
+</script>
+<script>
+function goWA() {
+  window.open("https://wa.me/6283131405473", "_blank");
+}
+
+function closePromo() {
+  document.getElementById("promoBox").classList.remove("show");
+}
+
+// muncul setelah 4 detik
+setTimeout(() => {
+  document.getElementById("promoBox").classList.add("show");
+}, 4000);
+</script>
+</body>
+</html>
